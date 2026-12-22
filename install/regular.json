@@ -1,7 +1,7 @@
 {
-  "version": "1.8.0",
-  "url": "https://github.com/smo-key/meki-releases/releases/download/v1.8.0/Meki_1.8.0_aarch64.app.tar.gz",
-  "sha256": "4fed7d86b35aa2e67912f0b9b156f18a923c09c3861e3befb3d5ae7eda2b47e6",
-  "size": 53721712,
-  "dmg": "https://github.com/smo-key/meki-releases/releases/download/v1.8.0/Meki_1.8.0_aarch64.dmg"
+  "version": "2.0.0",
+  "url": "https://github.com/smo-key/meki-releases/releases/download/v2.0.0/Meki_2.0.0_aarch64.app.tar.gz",
+  "sha256": "9be84be307cef190047365b11c5fd8fac5b78e3955681a27a1d5332e7f48ee0e",
+  "size": 64429461,
+  "dmg": "https://github.com/smo-key/meki-releases/releases/download/v2.0.0/Meki_2.0.0_aarch64.dmg"
 }

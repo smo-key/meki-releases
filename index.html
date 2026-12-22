@@ -51,10 +51,37 @@
     color: var(--text-strong);
     margin: 0 0 14px;
   }
-  .lede { font-size: 17px; color: var(--text); margin: 0 0 32px; max-width: 34em; }
+  .lede { font-size: 17px; color: var(--text); margin: 0 0 28px; max-width: 34em; }
+  .download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 600 16px/1 var(--sans);
+    text-decoration: none;
+  }
+  .download:hover { background: var(--accent-hover); }
+  .download:active { background: var(--accent-press); }
+  .download:focus-visible { outline: 2px solid var(--text-strong); outline-offset: 3px; }
+  .download svg { flex: none; }
+  .note { color: var(--text-muted); font-size: 13px; margin: 12px 0 0; }
+  .note code { font: 400 12px var(--mono); color: var(--text-quiet); }
+  details { margin-top: 32px; }
+  summary {
+    width: fit-content;
+    color: var(--text-quiet);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  summary:hover, summary:focus-visible { color: var(--text-strong); }
+  summary:focus-visible { outline: 2px solid var(--text-strong); outline-offset: 3px; border-radius: 2px; }
   .install {
     display: flex;
     align-items: stretch;
+    margin-top: 12px;
     background: var(--surface-sunken);
     border: 1px solid var(--line);
     border-radius: 8px;
@@ -63,7 +90,7 @@
   .install code {
     flex: 1;
     min-width: 0;
-    padding: 14px 16px;
+    padding: 12px 14px;
     font: 400 13px/1.5 var(--mono);
     color: var(--text-strong);
     white-space: nowrap;
@@ -73,22 +100,20 @@
     flex: none;
     border: 0;
     border-left: 1px solid var(--line);
-    padding: 0 18px;
-    background: var(--accent);
-    color: var(--on-accent);
+    padding: 0 16px;
+    background: var(--surface-raised);
+    color: var(--text-strong);
     font: 600 13px/1 var(--sans);
     cursor: pointer;
   }
-  .install button:hover { background: var(--accent-hover); }
-  .install button:active { background: var(--accent-press); }
+  .install button:hover { background: var(--surface-hover); }
   .install button:focus-visible { outline: 2px solid var(--text-strong); outline-offset: -4px; }
-  .note { color: var(--text-muted); font-size: 13px; margin: 12px 0 0; }
-  .note code { font: 400 12px var(--mono); color: var(--text-quiet); }
   nav { display: flex; gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line-strong); }
   nav a { color: var(--text-quiet); text-decoration: none; font-size: 14px; }
   nav a:hover, nav a:focus-visible { color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 480px) {
     h1 { font-size: 44px; }
+    .download { width: 100%; justify-content: center; }
     .install { flex-direction: column; }
     .install button { border-left: 0; border-top: 1px solid var(--line); padding: 12px; }
   }
@@ -98,14 +123,21 @@
 <main>
   <h1>Meki</h1>
   <p class="lede">Photo curation for working photographers. For Macs with Apple silicon.</p>
-  <div class="install">
-    <code id="cmd">curl -fsSL https://smo-key.github.io/meki-releases/install.sh | sh</code>
-    <button type="button" id="copy" hidden>Copy</button>
-  </div>
-  <p class="note">Installs Meki in ~/Applications for your user. Beta: add <code>-s -- --beta</code>.</p>
+  <a class="download" id="dmg" href="https://github.com/smo-key/meki-releases/releases/latest">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7.5 8 11l3.5-3.5M2.5 13.5h11"/></svg>
+    Download for Mac
+  </a>
+  <p class="note" id="about">Apple silicon. Open the .dmg and drag Meki to Applications.</p>
+  <details>
+    <summary>Install from the command line</summary>
+    <div class="install">
+      <code id="cmd">curl -fsSL https://smo-key.github.io/meki-releases/install.sh | sh</code>
+      <button type="button" id="copy" hidden>Copy</button>
+    </div>
+    <p class="note">Installs Meki in ~/Applications for your user. Beta: add <code>-s -- --beta</code>.</p>
+  </details>
   <nav>
     <a href="https://github.com/smo-key/meki-releases/releases">Release notes</a>
-    <a id="dmg" href="https://github.com/smo-key/meki-releases/releases">Download the .dmg</a>
   </nav>
 </main>
 <script>
@@ -126,7 +158,13 @@
     }
     fetch("install/regular.json", { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : null))
-      .then((m) => { if (m && typeof m.dmg === "string" && m.dmg.startsWith("https://")) document.getElementById("dmg").href = m.dmg; })
+      .then((m) => {
+        if (!m || typeof m.dmg !== "string" || !m.dmg.startsWith("https://")) return;
+        document.getElementById("dmg").href = m.dmg;
+        if (typeof m.version === "string" && /^[0-9A-Za-z.+-]+$/.test(m.version)) {
+          document.getElementById("about").textContent = `Version ${m.version}. Apple silicon. Open the .dmg and drag Meki to Applications.`;
+        }
+      })
       .catch(() => {});
   })();
 </script>
